@@ -1,0 +1,30 @@
+UI SFX Vol.1 - LICENSE
+======================
+
+Royalty-free. One purchase covers you, forever, for everything below.
+
+YOU MAY
+  - Use these sounds in unlimited personal and commercial projects.
+  - Use them in games, apps, video, streams, prototypes and client work.
+  - Modify, edit, pitch, layer and process them however you like.
+  - Ship them inside a compiled or packaged product with no attribution
+	and no revenue limit.
+
+YOU MAY NOT
+  - Resell, redistribute or give away the sound files themselves, whether
+	as-is, renamed, converted, or edited.
+  - Include them in another sound pack, asset pack, template, or asset-store
+	listing where the sounds are part of what is being sold.
+  - Register them, or any work derived from them, with a Content ID or
+	rights-management system.
+
+Attribution is not required. It is always welcome.
+
+ON PROVENANCE
+  Every sample in this pack was synthesised from scratch by digital signal
+  processing - oscillators, envelopes and filters, evaluated as arithmetic.
+  Nothing here was sampled, recorded, scraped, or drawn from any library or
+  dataset. There is no third-party material inside these files, so there is
+  no third-party claim available against your use of them.
+
+Questions about a use case this does not cover: ask before you ship.

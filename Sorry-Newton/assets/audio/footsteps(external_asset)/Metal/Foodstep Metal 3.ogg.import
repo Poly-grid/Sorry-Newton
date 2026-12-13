@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://du6gx4av8gn2f"
+path="res://.godot/imported/Foodstep Metal 3.ogg-a20a72fc731e8c44c3901cb880599cff.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/footsteps(external_asset)/Metal/Foodstep Metal 3.ogg"
+dest_files=["res://.godot/imported/Foodstep Metal 3.ogg-a20a72fc731e8c44c3901cb880599cff.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

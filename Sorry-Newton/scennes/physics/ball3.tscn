@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://3hext7fj852r"]
+
+[ext_resource type="Script" uid="uid://dwaky7s2rnkyr" path="res://scennes/physics/ball.gd" id="1_jht87"]
+[ext_resource type="Texture2D" uid="uid://cmhljvmrlijc8" path="res://assets/3d/textures/prototype_texture3.png" id="2_70keu"]
+[ext_resource type="Texture2D" uid="uid://c4pnl0j0seoa5" path="res://assets/3d/textures/prototype_texture2.png" id="3_5k46x"]
+[ext_resource type="AudioStream" uid="uid://bjktk2o6uqq1m" path="res://assets/audio/physics/basket.mp3" id="4_i0b66"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i1c1i"]
+friction = 0.1
+bounce = 10000.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sujqq"]
+shading_mode = 0
+albedo_texture = ExtResource("2_70keu")
+uv1_offset = Vector3(-0.505, 0.494, -0.5)
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_44saq"]
+material = SubResource("StandardMaterial3D_sujqq")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf6hx"]
+shading_mode = 0
+albedo_texture = ExtResource("3_5k46x")
+texture_filter = 0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bghhj"]
+radius = 0.26583192
+
+[node name="Ball" type="RigidBody3D" unique_id=481101062]
+transform = Transform3D(3.1, 0, 0, 0, 3.1, 0, 0, 0, 3.1, 0, 0, 0)
+collision_layer = 2
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_i1c1i")
+gravity_scale = 0.0
+script = ExtResource("1_jht87")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=370594923]
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, 0, 0)
+mesh = SubResource("SphereMesh_44saq")
+surface_material_override/0 = SubResource("StandardMaterial3D_yf6hx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=749674598]
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, 0, 0)
+shape = SubResource("SphereShape3D_bghhj")
+debug_color = Color(0.83137256, 0, 0.9607843, 1)
+
+[node name="BoxSound" type="AudioStreamPlayer3D" parent="." unique_id=342607674]
+stream = ExtResource("4_i0b66")
+volume_db = -29.72
+bus = &"SFX"

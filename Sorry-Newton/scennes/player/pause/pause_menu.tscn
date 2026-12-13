@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://c4yybbr4dr1px"]
+
+[ext_resource type="Script" uid="uid://cdti40nbihvfe" path="res://scennes/player/pause/pause_menu.gd" id="1_01ks4"]
+[ext_resource type="AudioStream" uid="uid://drp2ojcuvtwk7" path="res://assets/audio/UI-SFX-Vol1-Lite/02_Retro/01_Core_Interaction/hover.wav" id="2_i76vx"]
+[ext_resource type="PackedScene" uid="uid://b4m7dnoogr7ex" path="res://scennes/settings/settings_menu.tscn" id="3_i76vx"]
+[ext_resource type="AudioStream" uid="uid://b6jslwi5emexx" path="res://assets/audio/UI-SFX-Vol1-Lite/02_Retro/01_Core_Interaction/cancel.wav" id="3_jev32"]
+[ext_resource type="AudioStream" uid="uid://dc07ym7xqaqlm" path="res://assets/audio/UI-SFX-Vol1-Lite/02_Retro/01_Core_Interaction/select.wav" id="3_r42bj"]
+[ext_resource type="AudioStream" uid="uid://bj32lkowdctyx" path="res://assets/audio/UI-SFX-Vol1-Lite/02_Retro/01_Core_Interaction/click.wav" id="3_xyx8g"]
+[ext_resource type="FontFile" uid="uid://c2p3x2uqkubol" path="res://assets/2d/fonts(external_asset)/rat-typewriter.ttf" id="7_iu4eq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_44saq"]
+font = ExtResource("7_iu4eq")
+font_size = 98
+shadow_size = 14
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_01ks4"]
+spacing_top = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iu4eq"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8l3bh"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j3vvn"]
+bg_color = Color(0, 0, 0, 0)
+
+[node name="PauseMenu" type="Control" unique_id=672867396]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_01ks4")
+main_menu_scene_path = "uid://cj00s037l453q"
+
+[node name="hover" type="AudioStreamPlayer" parent="." unique_id=664244558]
+stream = ExtResource("2_i76vx")
+bus = &"SFX"
+
+[node name="Cancel" type="AudioStreamPlayer" parent="." unique_id=962353054]
+stream = ExtResource("3_jev32")
+volume_db = -18.42
+
+[node name="Confirm" type="AudioStreamPlayer" parent="." unique_id=210459342]
+stream = ExtResource("3_r42bj")
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1592716087]
+stream = ExtResource("3_xyx8g")
+
+[node name="settings_menu" parent="." unique_id=613110438 instance=ExtResource("3_i76vx")]
+visible = false
+layout_mode = 1
+
+[node name="pause_ui" type="Control" parent="." unique_id=2037547033]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="background" type="ColorRect" parent="pause_ui" unique_id=2012522621]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.40784314)
+
+[node name="Label" type="Label" parent="pause_ui" unique_id=871407369]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -391.5
+offset_top = -257.0
+offset_right = 392.5
+offset_bottom = -158.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "GAME PAUSED"
+label_settings = SubResource("LabelSettings_44saq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="pause_ui" unique_id=1435409383]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.5
+offset_top = -82.0
+offset_right = 126.5
+offset_bottom = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="resume" type="Button" parent="pause_ui/VBoxContainer" unique_id=1171835466]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1.9854815, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_01ks4")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_iu4eq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8l3bh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_j3vvn")
+text = "Resume"
+
+[node name="settings" type="Button" parent="pause_ui/VBoxContainer" unique_id=173943064]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1.9854815, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_01ks4")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_iu4eq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8l3bh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_j3vvn")
+text = "Settings"
+
+[node name="abpout me" type="Button" parent="pause_ui/VBoxContainer" unique_id=1241368133]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1.9854815, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_01ks4")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_iu4eq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8l3bh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_j3vvn")
+text = "About Me"
+
+[node name="menu" type="Button" parent="pause_ui/VBoxContainer" unique_id=1850010072]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1.9854815, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_01ks4")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_iu4eq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8l3bh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_j3vvn")
+text = "Menu"
+
+[connection signal="focus_entered" from="pause_ui/VBoxContainer/resume" to="." method="_on_button_hover"]
+[connection signal="mouse_entered" from="pause_ui/VBoxContainer/resume" to="." method="_on_button_hover"]
+[connection signal="pressed" from="pause_ui/VBoxContainer/resume" to="." method="_on_resume_button_pressed"]
+[connection signal="focus_entered" from="pause_ui/VBoxContainer/settings" to="." method="_on_button_hover"]
+[connection signal="mouse_entered" from="pause_ui/VBoxContainer/settings" to="." method="_on_button_hover"]
+[connection signal="pressed" from="pause_ui/VBoxContainer/settings" to="." method="_on_settings_pressed"]
+[connection signal="focus_entered" from="pause_ui/VBoxContainer/abpout me" to="." method="_on_button_hover"]
+[connection signal="mouse_entered" from="pause_ui/VBoxContainer/abpout me" to="." method="_on_button_hover"]
+[connection signal="pressed" from="pause_ui/VBoxContainer/abpout me" to="." method="_on_abpout_me_pressed"]
+[connection signal="focus_entered" from="pause_ui/VBoxContainer/menu" to="." method="_on_button_hover"]
+[connection signal="mouse_entered" from="pause_ui/VBoxContainer/menu" to="." method="_on_button_hover"]
+[connection signal="pressed" from="pause_ui/VBoxContainer/menu" to="." method="_on_menu_pressed"]

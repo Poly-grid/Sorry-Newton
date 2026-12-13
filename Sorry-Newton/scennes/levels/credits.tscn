@@ -1,0 +1,270 @@
+[gd_scene format=3 uid="uid://dfxjt4t83bw5w"]
+
+[ext_resource type="PackedScene" uid="uid://cuxdeo3fbhym2" path="res://scennes/player/Player.tscn" id="2_7buvf"]
+[ext_resource type="Texture2D" uid="uid://d8n0upsiyge4" path="res://assets/3d/textures/prototype_texture.png" id="2_g7wds"]
+[ext_resource type="Texture2D" uid="uid://c4pnl0j0seoa5" path="res://assets/3d/textures/prototype_texture2.png" id="3_7buvf"]
+[ext_resource type="Texture2D" uid="uid://e7agk607cqgk" path="res://assets/2d/logos_and_covers/poly_gird_logo.png" id="4_l541n"]
+[ext_resource type="Texture2D" uid="uid://ccs4x05ivdrha" path="res://assets/2d/logos_and_covers/psx_cahs_pack.png" id="4_pby4c"]
+[ext_resource type="Texture2D" uid="uid://c0cgn0c3h4ync" path="res://assets/2d/logos_and_covers/psx_phone_pack.png" id="5_l541n"]
+[ext_resource type="Texture2D" uid="uid://dcpgd2vcstsms" path="res://assets/2d/logos_and_covers/psx_cigarettes.png" id="6_ih63j"]
+[ext_resource type="Texture2D" uid="uid://bt05mj4g6rqxv" path="res://assets/2d/logos_and_covers/gamblers_jam_logo-0.png" id="8_ih63j"]
+
+[sub_resource type="GDScript" id="GDScript_58a8e"]
+script/source = "extends Node3D
+
+@onready var color_rect: ColorRect = $CanvasLayer/ColorRect
+
+func _ready() -> void:
+	await get_tree().process_frame
+	
+	var label_stats: RichTextLabel = get_tree().root.find_child(\"stats\", true, false)
+	var label_dialogue: RichTextLabel = get_tree().root.find_child(\"dialogue\", true, false)
+	
+	# 2. DIALOGUE (2x faster typing, erratic pitch)
+	_set_signal_connection(Dialogue.request_text, label_stats.write_text, false)
+	_set_signal_connection(Dialogue.request_text, label_dialogue.write_text, true)
+	label_dialogue.set_process(true)
+	
+	label_dialogue.speed_per_character = 0.06
+	label_dialogue.min_pitch = 1
+	label_dialogue.max_pitch = 2
+	
+	Dialogue.show_dialogue(
+		\"Thanks for playing! Follow me on itch.io, and if you're a dev or 3D creator, check out my 3D assets!\", 
+		Color.WHITE, 
+		\"DEV\", 
+		Color.REBECCA_PURPLE
+	)
+	await Dialogue.dialogue_finished
+	
+	# 3. Restore stats connection
+	_set_signal_connection(Dialogue.request_text, label_stats.write_text, true)
+
+
+func _set_signal_connection(sig: Signal, callable: Callable, should_connect: bool) -> void:
+	if should_connect and not sig.is_connected(callable):
+		sig.connect(callable)
+	elif not should_connect and sig.is_connected(callable):
+		sig.disconnect(callable)
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bghhj"]
+albedo_texture = ExtResource("2_g7wds")
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_44saq"]
+material = SubResource("StandardMaterial3D_bghhj")
+size = Vector2(10, 11.315)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7buvf"]
+size = Vector3(10, 0.001, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g7wds"]
+size = Vector3(10, 0.001, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4l8k6"]
+albedo_texture = ExtResource("3_7buvf")
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bghhj"]
+material = SubResource("StandardMaterial3D_4l8k6")
+size = Vector2(11.515, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4l8k6"]
+size = Vector3(11.515, 0.001, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pby4c"]
+size = Vector3(11.515, 0.001, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l541n"]
+size = Vector3(11.515, 0.001, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ih63j"]
+size = Vector3(11.515, 0.001, 10)
+
+[sub_resource type="GDScript" id="GDScript_ih63j"]
+script/source = "extends Area3D
+
+@export var interaction_text: String = \"[E] Open Link\"
+@export var url: String = \"https://google.com\"
+
+func interact() -> void:
+	if url.is_empty():
+		Dialogue.show_dialogue(\"No URL selected\", Color.WHITE, \"DEBUG\", Color.REBECCA_PURPLE)
+		return
+		
+	OS.shell_open(url)
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_44saq"]
+size = Vector3(1, 3.3101807, 6.871765)
+
+[node name="Credits" type="Node3D" unique_id=242094629]
+script = SubResource("GDScript_58a8e")
+
+[node name="Player" parent="." unique_id=1267646656 instance=ExtResource("2_7buvf")]
+transform = Transform3D(0.904688, 0, 0.42607468, 0, 1, 0, -0.42607468, 0, 0.904688, 2.896784, 1.0939345, -1.2688417)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1142455639 groups=["concrete"]]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=365301585]
+mesh = SubResource("PlaneMesh_44saq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1129355492]
+shape = SubResource("BoxShape3D_7buvf")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D" unique_id=629056019]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 4.5860963, 0)
+mesh = SubResource("PlaneMesh_44saq")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=1280891501]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 4.5860963, 0)
+shape = SubResource("BoxShape3D_g7wds")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="StaticBody3D" unique_id=134995719]
+transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, -1, 0, 1, 2.9802322e-08, 0, 0, -4.9901814)
+mesh = SubResource("PlaneMesh_bghhj")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=178985463]
+transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, -1, 0, 1, 2.9802322e-08, 0, 0, -4.9901814)
+shape = SubResource("BoxShape3D_4l8k6")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="StaticBody3D" unique_id=1140410921]
+transform = Transform3D(-1, -8.742278e-08, -2.6054018e-15, 0, 2.9802322e-08, -1, 8.742278e-08, -1, -2.9802322e-08, 0, 0, 5.432689)
+mesh = SubResource("PlaneMesh_bghhj")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=533388939]
+transform = Transform3D(-1, -8.742278e-08, -2.6054018e-15, 0, 2.9802322e-08, -1, 8.742278e-08, -1, -2.9802322e-08, 0, 0, 4.8858523)
+shape = SubResource("BoxShape3D_pby4c")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D" unique_id=1709751791]
+transform = Transform3D(1.3113416e-07, -1, -2.9802322e-08, 0, 2.9802322e-08, -1, 1, 1.3113416e-07, 3.9081024e-15, 4.8512955, 0, -0.09608126)
+shape = SubResource("BoxShape3D_l541n")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="StaticBody3D" unique_id=130484570]
+transform = Transform3D(-4.371138e-08, 1, 2.9802322e-08, 0, 2.9802322e-08, -1, -1, -4.371138e-08, -1.3027007e-15, -5.051838, 0, -0.09608126)
+mesh = SubResource("PlaneMesh_bghhj")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="StaticBody3D" unique_id=1733682007]
+transform = Transform3D(1.3113416e-07, -1, -2.9802322e-08, 0, 2.9802322e-08, -1, 1, 1.3113416e-07, 3.9081024e-15, 4.6783056, 0, -0.09608126)
+mesh = SubResource("PlaneMesh_bghhj")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="StaticBody3D" unique_id=788402606]
+transform = Transform3D(-4.371138e-08, 1, 2.9802322e-08, 0, 2.9802322e-08, -1, -1, -4.371138e-08, -1.3027007e-15, -5.051838, 0, -0.09608126)
+shape = SubResource("BoxShape3D_ih63j")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=908620662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5324094, 0)
+light_energy = 2.0
+omni_range = 56.521458
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1979130298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7694237, -4.9385223)
+text = "THANKS FOR PLAYING"
+font_size = 80
+
+[node name="Label3D4" type="Label3D" parent="." unique_id=1525009167]
+transform = Transform3D(0, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, 0, 4.646959, 3.112023, -3.75702)
+text = "MY ASSETS:"
+font_size = 57
+
+[node name="Label3D5" type="Label3D" parent="." unique_id=331397730]
+transform = Transform3D(8.7422784e-08, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 8.7422784e-08, -4.8355618, 3.112023, -0.64205694)
+text = "FOLLOW MY ITCH.IO ACCOUNT"
+font_size = 57
+
+[node name="Label3D3" type="Label3D" parent="." unique_id=57666129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3672531, -4.9385223)
+text = "BY POLYGRID INTERACTIVE"
+font_size = 80
+
+[node name="Label3D2" type="Label3D" parent="." unique_id=1766842514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0406382, -4.9385223)
+modulate = Color(1, 0.21176471, 0.105882354, 1)
+text = "SORRY,
+NEWTON"
+font_size = 80
+
+[node name="Label3D6" type="Label3D" parent="." unique_id=22611840]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.08012152, 3.3798656, 5.3462296)
+modulate = Color(1, 0.21176471, 0.105882354, 1)
+text = "MADE IN 5 DAYS FOR 
+THE MFG GAMBLERS JAM"
+font_size = 80
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=139450754]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.6267266, 1.6780565, -3.2379081)
+texture_filter = 0
+texture = ExtResource("4_pby4c")
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=1955030348]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.6267266, 1.6780565, 0.14056528)
+texture_filter = 0
+texture = ExtResource("5_l541n")
+
+[node name="Sprite3D3" type="Sprite3D" parent="." unique_id=489862896]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.6267266, 1.6780565, 3.4750657)
+texture_filter = 0
+texture = ExtResource("6_ih63j")
+
+[node name="Sprite3D4" type="Sprite3D" parent="." unique_id=1690991217]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.993531, 2.014232, -0.043985844)
+texture_filter = 0
+texture = ExtResource("4_l541n")
+
+[node name="Sprite3D5" type="Sprite3D" parent="." unique_id=1631057387]
+transform = Transform3D(-0.54, 0, -8.1537735e-08, 0, 0.54, 0, 8.1537735e-08, 0, -0.54, -0.08344579, 1.5686843, 5.279438)
+texture_filter = 0
+texture = ExtResource("8_ih63j")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1561704741]
+collision_layer = 8
+collision_mask = 0
+script = SubResource("GDScript_ih63j")
+url = "https://polygrid-interactive.itch.io/psx-cash-coin-pack"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=882493671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.113386, 1.5966407, -3.2402394)
+shape = SubResource("BoxShape3D_44saq")
+
+[node name="Area3D3" type="Area3D" parent="." unique_id=194973090]
+collision_layer = 8
+collision_mask = 0
+script = SubResource("GDScript_ih63j")
+url = "https://polygrid-interactive.itch.io/psx-phone"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D3" unique_id=95023418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.113386, 1.5966407, 0.1288495)
+shape = SubResource("BoxShape3D_44saq")
+
+[node name="Area3D4" type="Area3D" parent="." unique_id=1692182669]
+collision_layer = 8
+collision_mask = 0
+script = SubResource("GDScript_ih63j")
+url = "https://polygrid-interactive.itch.io/psx-cigarettes"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D4" unique_id=1394549522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.113386, 1.5966407, 3.4603744)
+shape = SubResource("BoxShape3D_44saq")
+
+[node name="Area3D5" type="Area3D" parent="." unique_id=1775482633]
+collision_layer = 8
+collision_mask = 0
+script = SubResource("GDScript_ih63j")
+url = "https://polygrid-interactive.itch.io/"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D5" unique_id=212255797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.389348, 1.8877174, -0.06175089)
+shape = SubResource("BoxShape3D_44saq")
+
+[node name="Area3D2" type="Area3D" parent="." unique_id=55657434]
+collision_layer = 8
+collision_mask = 0
+script = SubResource("GDScript_ih63j")
+url = "https://itch.io/jam/the-mfg-gamblers-jam"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=634905331]
+transform = Transform3D(2.9802322e-08, 0, 1, 0, 1, 0, -1, 0, 2.9802322e-08, -0.17563224, 1.5966407, 5.676655)
+shape = SubResource("BoxShape3D_44saq")

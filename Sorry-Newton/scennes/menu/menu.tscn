@@ -1,0 +1,697 @@
+[gd_scene format=3 uid="uid://cj00s037l453q"]
+
+[ext_resource type="Script" uid="uid://b4ba1qnen7im8" path="res://scennes/menu/menu.gd" id="1_h1vtt"]
+[ext_resource type="AudioStream" uid="uid://drp2ojcuvtwk7" path="res://assets/audio/UI-SFX-Vol1-Lite/02_Retro/01_Core_Interaction/hover.wav" id="2_h1vtt"]
+[ext_resource type="PackedScene" uid="uid://b4m7dnoogr7ex" path="res://scennes/settings/settings_menu.tscn" id="3_b4dfl"]
+[ext_resource type="AudioStream" uid="uid://cibw44co5v5n6" path="res://assets/audio/UI-SFX-Vol1-Lite/02_Retro/02_Feedback/error.wav" id="3_ls8ni"]
+[ext_resource type="FontFile" uid="uid://dofjxv0e5fec" path="res://assets/2d/fonts(external_asset)/alagard.ttf" id="6_eogmy"]
+[ext_resource type="Texture2D" uid="uid://3hgwjb0jk4e4" path="res://assets/3d/textures/prototype_texture5.png" id="7_eogmy"]
+[ext_resource type="PackedScene" uid="uid://dny88r1msh8h1" path="res://scennes/physics/ball.tscn" id="8_a5tty"]
+[ext_resource type="Texture2D" uid="uid://d8n0upsiyge4" path="res://assets/3d/textures/prototype_texture.png" id="8_eogmy"]
+[ext_resource type="PackedScene" uid="uid://cxjf17swimaah" path="res://scennes/physics/pin.tscn" id="9_v7fwp"]
+[ext_resource type="Shader" uid="uid://cxmxo21yc8joo" path="res://resources/shaders/menu.gdshader" id="10_eogmy"]
+[ext_resource type="PackedScene" uid="uid://3hext7fj852r" path="res://scennes/physics/ball3.tscn" id="11_1bx1m"]
+[ext_resource type="AudioStream" uid="uid://g20fsdj7jv5f" path="res://assets/audio/music/leberch-tryo-dark-612319.mp3" id="11_dik74"]
+[ext_resource type="PackedScene" uid="uid://b21udfc27qqqc" path="res://scennes/physics/ball2.tscn" id="12_smwln"]
+[ext_resource type="PackedScene" uid="uid://wsdsv4ygk044" path="res://scennes/physics/box_no_friction.tscn" id="14_lok8p"]
+[ext_resource type="PackedScene" uid="uid://wn1a7m5j70st" path="res://scennes/physics/box2.tscn" id="15_vppmq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_44saq"]
+font_size = 73
+
+[sub_resource type="LabelSettings" id="LabelSettings_dik74"]
+font = ExtResource("6_eogmy")
+font_size = 118
+shadow_size = 13
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1.12, 1)
+stacked_outline_count = 1
+stacked_outline_0/size = 6
+stacked_outline_0/color = Color(1, 1, 1, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_b4dfl"]
+spacing_top = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eogmy"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dik74"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hysl"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_krw2q"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dgfx8"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bx1m"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_smwln"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lok8p"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vppmq"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="GDScript" id="GDScript_eogmy"]
+script/source = "extends Node3D
+
+@export_group(\"Visual Settings\")
+@export var title_font: Font
+@export var body_font: Font
+@export var main_title_color: Color = Color(0.781, 0.0, 0.0, 1.0)
+@export var section_color: Color = Color(0.482, 0.482, 0.482, 1.0)
+@export var text_color: Color = Color(0.95, 0.95, 0.95)
+
+@export_group(\"Sizes & Spacing\")
+@export var main_title_size: int = 80
+@export var section_size: int = 44
+@export var text_size: int = 30
+@export var max_width: float = 500.0
+@export var line_spacing: float = 0.15
+@export var section_spacing: float = 0.50
+
+@export_group(\"Scroll Settings\")
+@export var scroll_speed: float = 0.22
+@export var fast_forward_multiplier: float = 3.5
+@export var end_offset: float = 1.5 # Extra height before closing so the last line leaves the screen
+
+var is_scrolling: bool = false
+var end_y_position: float = 0.0
+var scroll_container: Node3D
+var labels_list: Array[Dictionary] = []
+
+@onready var container: Control = $\"../container\"
+@onready var exit_credits: Button = $\"../exit credits\"
+
+var credits_data: Array[Dictionary] = [
+	{\"type\": \"title\", \"text\": \"SORRY, NEWTON\"},
+	{\"type\": \"text\", \"text\": \"A game created by PolyGrid Interactive\"},
+	
+	{\"type\": \"section\", \"text\": \"GAME JAM SUBMISSION\"},
+	{\"type\": \"text\", \"text\": \"Created in 7 days for The MFG Gambler's Jam\"},
+	{\"type\": \"text\", \"text\": \"Main Theme: Cranked to 11\"},
+	{\"type\": \"text\", \"text\": \"Secondary Theme: Breaking the Fourth Wall\"},
+	
+	{\"type\": \"section\", \"text\": \"DEVELOPMENT & DESIGN\"},
+	{\"type\": \"text\", \"text\": \"Game Design, Programming & Direction: Lucas\"},
+	
+	{\"type\": \"section\", \"text\": \"ART & 3D MODELING\"},
+	{\"type\": \"text\", \"text\": \"Art Direction, UI, 2D Sprites, 3D Models & VFX: Lucas\"},
+	{\"type\": \"text\", \"text\": \"Fonts: 'Rat Typewriter' by DeerEyes, 'Alagard' by Hewett Tsoi\"},
+	
+	{\"type\": \"section\", \"text\": \"AUDIO & MUSIC\"},
+	{\"type\": \"text\", \"text\": \"Soundtrack: Tryo (Dark) by leberch\"},
+	{\"type\": \"text\", \"text\": \"Sound Effects (SFX): 'UI SFX Vol.1' by inaruna3565\"},
+	
+	{\"type\": \"section\", \"text\": \"TOOLS & ENGINE\"},
+	{\"type\": \"text\", \"text\": \"Game Engine: Godot\"},
+	{\"type\": \"text\", \"text\": \"Addons & Plugins: 'SplashscreenEasier' by guillaumepauli\"},
+	{\"type\": \"text\", \"text\": \"Additional Software: Aseprite, Blender\"},
+	
+	{\"type\": \"section\", \"text\": \"TESTING & SUPPORT\"},
+	{\"type\": \"text\", \"text\": \"Playtesters: Mateo\"},
+	{\"type\": \"text\", \"text\": \"Special Thanks: The MFG Gambler's Jam organizers & community\"}
+]
+
+func _ready() -> void:
+	visible = false
+	exit_credits.hide()
+
+func start_credits() -> void:
+	if scroll_container:
+		scroll_container.queue_free()
+	labels_list.clear()
+	
+	scroll_container = Node3D.new()
+	add_child(scroll_container)
+	visible = true
+	is_scrolling = false
+	exit_credits.show()
+	
+	await _generate_credits()
+	is_scrolling = true
+
+func stop_credits() -> void:
+	container.show()
+	is_scrolling = false
+	visible = false
+	exit_credits.hide()
+	if scroll_container:
+		scroll_container.queue_free()
+		scroll_container = null
+
+func _generate_credits() -> void:
+	for item in credits_data:
+		var lbl := Label3D.new()
+		lbl.text = item[\"text\"]
+		lbl.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+		lbl.outline_size = 8
+		lbl.outline_modulate = Color.BLACK
+		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lbl.width = max_width
+		lbl.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+		
+		match item[\"type\"]:
+			\"title\":
+				lbl.font = title_font
+				lbl.font_size = main_title_size
+				lbl.modulate = main_title_color
+			\"section\":
+				lbl.font = title_font
+				lbl.font_size = section_size
+				lbl.modulate = section_color
+			\"text\":
+				lbl.font = body_font
+				lbl.font_size = text_size
+				lbl.modulate = text_color
+		
+		scroll_container.add_child(lbl)
+		labels_list.append({\"node\": lbl, \"type\": item[\"type\"]})
+	
+	await get_tree().process_frame
+	
+	var current_y: float = 0.0
+	for entry in labels_list:
+		var lbl: Label3D = entry[\"node\"]
+		var entry_type: String = entry[\"type\"]
+		
+		if entry_type == \"title\" or entry_type == \"section\":
+			current_y -= section_spacing
+			
+		lbl.position = Vector3(0, current_y, 0)
+		
+		var real_height: float = lbl.get_aabb().size.y
+		current_y -= (real_height + line_spacing)
+	
+	# Convert the final negative Y position into a positive target + camera offset
+	end_y_position = abs(current_y) + end_offset
+
+func _process(delta: float) -> void:
+	if is_scrolling and scroll_container:
+		var current_speed := scroll_speed
+		if Input.is_action_pressed(\"ui_accept\") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			current_speed *= fast_forward_multiplier
+			
+		scroll_container.position.y += current_speed * delta
+		
+		if scroll_container.position.y >= end_y_position:
+			stop_credits()
+
+func _on_exit_credits_pressed() -> void:
+	stop_credits()
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t75yr"]
+shader = ExtResource("10_eogmy")
+shader_parameter/retro_resolution = Vector2(426, 240)
+shader_parameter/pixelation = 0.590000028025
+shader_parameter/color_steps = 16.0
+shader_parameter/quantization_strength = 0.25
+shader_parameter/dithering = 0.28
+shader_parameter/grain = 0.070000003325
+shader_parameter/brown_tint = 0.32
+shader_parameter/contrast = 1.12
+shader_parameter/saturation = 0.92
+shader_parameter/brightness = 1.0
+shader_parameter/blood_red_boost = 1.5
+shader_parameter/vignette_strength = 0.28
+shader_parameter/chromatic_aberration = 0.0012
+shader_parameter/crt_curvature = 0.035
+shader_parameter/scanline_strength = 0.9290000441275
+shader_parameter/grille_strength = 1.0
+
+[sub_resource type="Animation" id="Animation_eogmy"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_dik74"]
+resource_name = "credits"
+length = 60.0
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_krw2q"]
+_data = {
+&"RESET": SubResource("Animation_eogmy"),
+&"credits": SubResource("Animation_dik74")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oiwwd"]
+albedo_texture = ExtResource("8_eogmy")
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dik74"]
+material = SubResource("StandardMaterial3D_oiwwd")
+size = Vector2(10, 74.74)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_krw2q"]
+data = PackedVector3Array(5, 0, 37.37, -5, 0, 37.37, 5, 0, -37.37, -5, 0, 37.37, -5, 0, -37.37, 5, 0, -37.37)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_2hysl"]
+data = PackedVector3Array(5, 0, 31.74, -5, 0, 31.74, 5, 0, -31.74, -5, 0, 31.74, -5, 0, -31.74, 5, 0, -31.74)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_dgfx8"]
+data = PackedVector3Array(5, 0, 37.37, -5, 0, 37.37, 5, 0, -37.37, -5, 0, 37.37, -5, 0, -37.37, 5, 0, -37.37)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1bx1m"]
+size = Vector3(3.438, 28.998, 69.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smwln"]
+albedo_texture = ExtResource("7_eogmy")
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_lok8p"]
+size = Vector3(34.434265, 28.998, 69.025)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_vppmq"]
+data = PackedVector3Array(-17.2171, 14.499, 34.5125, 17.2171, 14.499, 34.5125, -17.2171, -14.499, 34.5125, 17.2171, 14.499, 34.5125, 17.2171, -14.499, 34.5125, -17.2171, -14.499, 34.5125, 17.2171, 14.499, -34.5125, -17.2171, 14.499, -34.5125, 17.2171, -14.499, -34.5125, -17.2171, 14.499, -34.5125, -17.2171, -14.499, -34.5125, 17.2171, -14.499, -34.5125, 17.2171, 14.499, 34.5125, 17.2171, 14.499, -34.5125, 17.2171, -14.499, 34.5125, 17.2171, 14.499, -34.5125, 17.2171, -14.499, -34.5125, 17.2171, -14.499, 34.5125, -17.2171, 14.499, -34.5125, -17.2171, 14.499, 34.5125, -17.2171, -14.499, -34.5125, -17.2171, 14.499, 34.5125, -17.2171, -14.499, 34.5125, -17.2171, -14.499, -34.5125, 17.2171, 14.499, 34.5125, -17.2171, 14.499, 34.5125, 17.2171, 14.499, -34.5125, -17.2171, 14.499, 34.5125, -17.2171, 14.499, -34.5125, 17.2171, 14.499, -34.5125, -17.2171, -14.499, 34.5125, 17.2171, -14.499, 34.5125, -17.2171, -14.499, -34.5125, 17.2171, -14.499, 34.5125, 17.2171, -14.499, -34.5125, -17.2171, -14.499, -34.5125)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_htawi"]
+data = PackedVector3Array(-1.719, 14.499, 34.5125, 1.719, 14.499, 34.5125, -1.719, -14.499, 34.5125, 1.719, 14.499, 34.5125, 1.719, -14.499, 34.5125, -1.719, -14.499, 34.5125, 1.719, 14.499, -34.5125, -1.719, 14.499, -34.5125, 1.719, -14.499, -34.5125, -1.719, 14.499, -34.5125, -1.719, -14.499, -34.5125, 1.719, -14.499, -34.5125, 1.719, 14.499, 34.5125, 1.719, 14.499, -34.5125, 1.719, -14.499, 34.5125, 1.719, 14.499, -34.5125, 1.719, -14.499, -34.5125, 1.719, -14.499, 34.5125, -1.719, 14.499, -34.5125, -1.719, 14.499, 34.5125, -1.719, -14.499, -34.5125, -1.719, 14.499, 34.5125, -1.719, -14.499, 34.5125, -1.719, -14.499, -34.5125, 1.719, 14.499, 34.5125, -1.719, 14.499, 34.5125, 1.719, 14.499, -34.5125, -1.719, 14.499, 34.5125, -1.719, 14.499, -34.5125, 1.719, 14.499, -34.5125, -1.719, -14.499, 34.5125, 1.719, -14.499, 34.5125, -1.719, -14.499, -34.5125, 1.719, -14.499, 34.5125, 1.719, -14.499, -34.5125, -1.719, -14.499, -34.5125)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_o8ouc"]
+data = PackedVector3Array(-1.719, 14.499, 34.5125, 1.719, 14.499, 34.5125, -1.719, -14.499, 34.5125, 1.719, 14.499, 34.5125, 1.719, -14.499, 34.5125, -1.719, -14.499, 34.5125, 1.719, 14.499, -34.5125, -1.719, 14.499, -34.5125, 1.719, -14.499, -34.5125, -1.719, 14.499, -34.5125, -1.719, -14.499, -34.5125, 1.719, -14.499, -34.5125, 1.719, 14.499, 34.5125, 1.719, 14.499, -34.5125, 1.719, -14.499, 34.5125, 1.719, 14.499, -34.5125, 1.719, -14.499, -34.5125, 1.719, -14.499, 34.5125, -1.719, 14.499, -34.5125, -1.719, 14.499, 34.5125, -1.719, -14.499, -34.5125, -1.719, 14.499, 34.5125, -1.719, -14.499, 34.5125, -1.719, -14.499, -34.5125, 1.719, 14.499, 34.5125, -1.719, 14.499, 34.5125, 1.719, 14.499, -34.5125, -1.719, 14.499, 34.5125, -1.719, 14.499, -34.5125, 1.719, 14.499, -34.5125, -1.719, -14.499, 34.5125, 1.719, -14.499, 34.5125, -1.719, -14.499, -34.5125, 1.719, -14.499, 34.5125, 1.719, -14.499, -34.5125, -1.719, -14.499, -34.5125)
+
+[sub_resource type="GDScript" id="GDScript_73fjo"]
+script/source = "extends Area3D
+
+@export var teleport_targets: Array[Marker3D] = []
+@export var reset_velocity: bool = true
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+
+func _on_body_entered(body: Node3D) -> void:
+	if teleport_targets.is_empty():
+		push_warning(\"No teleport targets assigned.\")
+		return
+		
+	var selected_target: Marker3D = teleport_targets.pick_random()
+	
+	if not is_instance_valid(selected_target):
+		push_warning(\"Selected teleport target is invalid.\")
+		return
+		
+	if reset_velocity:
+		if body is RigidBody3D:
+			body.linear_velocity = Vector3.ZERO
+			body.angular_velocity = Vector3.ZERO
+		elif body is CharacterBody3D:
+			body.velocity = Vector3.ZERO
+			
+	body.global_position = selected_target.global_position
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ucmml"]
+size = Vector3(11.8914795, 1, 24.796124)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_htawi"]
+friction = 0.0
+bounce = 3.3
+
+[node name="menu" type="Control" unique_id=1688755224]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h1vtt")
+
+[node name="hover" type="AudioStreamPlayer" parent="." unique_id=415980992]
+stream = ExtResource("2_h1vtt")
+bus = &"SFX"
+
+[node name="exit_sound" type="AudioStreamPlayer" parent="." unique_id=478978837]
+stream = ExtResource("3_ls8ni")
+
+[node name="settings" parent="." unique_id=613110438 instance=ExtResource("3_b4dfl")]
+visible = false
+layout_mode = 1
+
+[node name="container" type="Control" parent="." unique_id=1626846778]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="container" unique_id=1438507739]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 44.0
+offset_top = 62.0
+offset_right = 961.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Sorry,"
+label_settings = SubResource("LabelSettings_44saq")
+
+[node name="Label2" type="Label" parent="container" unique_id=124004768]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 44.0
+offset_top = 125.0
+offset_right = 961.0
+offset_bottom = 237.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "NEWTON"
+label_settings = SubResource("LabelSettings_dik74")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="container" unique_id=55335676]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 269.0
+offset_right = 305.0
+offset_bottom = 461.0
+
+[node name="Play" type="Button" parent="container/VBoxContainer" unique_id=1701412982]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1.9854815, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_b4dfl")
+theme_override_font_sizes/font_size = 39
+theme_override_styles/normal = SubResource("StyleBoxFlat_eogmy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dik74")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2hysl")
+text = "Play"
+alignment = 0
+
+[node name="settings" type="Button" parent="container/VBoxContainer" unique_id=1184501931]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1.9854815, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_b4dfl")
+theme_override_font_sizes/font_size = 39
+theme_override_styles/normal = SubResource("StyleBoxFlat_krw2q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dgfx8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1bx1m")
+text = "Settings"
+alignment = 0
+
+[node name="credits" type="Button" parent="container/VBoxContainer" unique_id=487242872]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(1.9854815, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_b4dfl")
+theme_override_font_sizes/font_size = 39
+theme_override_styles/normal = SubResource("StyleBoxFlat_smwln")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lok8p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vppmq")
+text = "Credits"
+alignment = 0
+
+[node name="exit" type="Button" parent="container" unique_id=688012856]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 416.0
+offset_right = 305.0
+offset_bottom = 461.0
+theme_override_colors/font_hover_color = Color(1.9854815, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_b4dfl")
+theme_override_font_sizes/font_size = 39
+theme_override_styles/normal = SubResource("StyleBoxFlat_smwln")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lok8p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vppmq")
+text = "Exit"
+alignment = 0
+
+[node name="itch io" type="Button" parent="container" unique_id=686574276]
+layout_mode = 0
+offset_left = 866.0
+offset_top = 610.0
+offset_right = 1150.0
+offset_bottom = 655.0
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_b4dfl")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_eogmy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dik74")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2hysl")
+text = "By PolyGrid Interactive"
+alignment = 0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1795457212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3277192, 0)
+light_energy = 5.606
+omni_range = 13.459363
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=216779344]
+transform = Transform3D(-0.89674807, 0, -0.44254157, 0, 1, 0, 0.44254157, 0, -0.89674807, -2.276567, 7.1629157, -0.9726391)
+
+[node name="exit credits" type="Button" parent="." unique_id=676711893]
+layout_mode = 0
+offset_left = 1101.0
+offset_top = 609.0
+offset_right = 1385.0
+offset_bottom = 654.0
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_b4dfl")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_eogmy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dik74")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2hysl")
+text = "Exit"
+alignment = 0
+
+[node name="credits" type="Label3D" parent="." unique_id=423741159]
+transform = Transform3D(-2.1548908, 0, -0.88619715, 0, 2.33, 0, 0.88619715, 0, -2.1548908, -0.3546371, 5.553124, 2.2738209)
+font_size = 17
+outline_size = 10
+width = 10.0
+script = SubResource("GDScript_eogmy")
+
+[node name="background" type="ColorRect" parent="." unique_id=262687856]
+material = SubResource("ShaderMaterial_t75yr")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1208273861]
+libraries/ = SubResource("AnimationLibrary_krw2q")
+
+[node name="LeberchTryoDark612319" type="AudioStreamPlayer" parent="." unique_id=1887600351]
+stream = ExtResource("11_dik74")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="Baskket_net2" type="Node3D" parent="." unique_id=1302050281]
+transform = Transform3D(-3.8247464e-08, 0, 0.875, 0, 0.875, 0, -0.875, 0, -3.8247464e-08, -3.1841593, 3.6124647, 4.9580245)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=631524966]
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=127827941 groups=["concrete"]]
+transform = Transform3D(1, 0, 0, 0, 0.99302745, 0.11788353, 0, -0.11788353, 0.99302745, 0, 0, 2.6237965)
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="StaticBody3D2" unique_id=591119647]
+transform = Transform3D(1, 0, 0, 0, 0.9540549, -0.29963222, 0, 0.29963222, 0.9540549, 0, -1.0325541, 11.983511)
+mesh = SubResource("PlaneMesh_dik74")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D2" unique_id=110229304]
+transform = Transform3D(1, 0, 0, 0, 0.9540549, -0.29963222, 0, 0.29963222, 0.9540549, 0, -1.0325541, 11.983511)
+shape = SubResource("ConcavePolygonShape3D_krw2q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1457244734]
+transform = Transform3D(1, 0, 0, 0, 0.9540549, -0.29963222, 0, 0.29963222, 0.9540549, 0, -1.0325541, 11.983511)
+shape = SubResource("ConcavePolygonShape3D_2hysl")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1656917460]
+transform = Transform3D(-1, -8.591248e-08, 1.6179833e-08, 7.6798294e-08, -0.95172256, -0.30695802, 4.177021e-08, -0.30695793, 0.9517228, -0.01320076, 9.3422575, 13.214237)
+mesh = SubResource("PlaneMesh_dik74")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1421129046]
+transform = Transform3D(-1, -8.591248e-08, 1.6179833e-08, 7.67983e-08, -0.9517227, -0.30695805, 4.1770214e-08, -0.30695796, 0.95172286, 0, 9.354535, 13.216568)
+shape = SubResource("ConcavePolygonShape3D_dgfx8")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="StaticBody3D2" unique_id=303413656]
+transform = Transform3D(1, 0, 0, 0, 0.9522834, -0.30519038, 0, 0.30519038, 0.9522834, 6.680911, 1.8905882, 11.938393)
+mesh = SubResource("BoxMesh_1bx1m")
+surface_material_override/0 = SubResource("StandardMaterial3D_smwln")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1138690739]
+transform = Transform3D(1, 0, 0, 0, 0.95227486, -0.30518934, 0, 0.30518934, 0.95227486, 0.41933537, -15.269199, 78.90374)
+mesh = SubResource("BoxMesh_lok8p")
+surface_material_override/0 = SubResource("StandardMaterial3D_smwln")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1526440754]
+transform = Transform3D(1, 0, 0, 0, 0.95227915, -0.30518982, 0, 0.30518982, 0.95227915, 0.41933537, -15.269201, 78.90375)
+shape = SubResource("ConcavePolygonShape3D_vppmq")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="StaticBody3D2" unique_id=189998211]
+transform = Transform3D(1, 0, 0, 0, 0.9522788, -0.3051898, 0, 0.3051898, 0.9522788, 0.41933537, 19.376783, -54.51918)
+mesh = SubResource("BoxMesh_lok8p")
+surface_material_override/0 = SubResource("StandardMaterial3D_smwln")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="StaticBody3D2" unique_id=358090886]
+transform = Transform3D(1, 0, 0, 0, 0.9522788, -0.3051898, 0, 0.3051898, 0.9522788, 0.41933537, 19.376783, -54.51918)
+shape = SubResource("ConcavePolygonShape3D_vppmq")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D2" unique_id=2071372066]
+transform = Transform3D(1, 0, 0, 0, 0.9522834, -0.30519038, 0, 0.30519038, 0.9522834, 6.680911, 1.8905882, 11.938393)
+shape = SubResource("ConcavePolygonShape3D_htawi")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1089307613]
+transform = Transform3D(1, 0, 0, 0, 0.9522833, -0.30519038, 0, 0.30519038, 0.9522833, -6.5842104, 1.8905878, 11.938391)
+mesh = SubResource("BoxMesh_1bx1m")
+surface_material_override/0 = SubResource("StandardMaterial3D_smwln")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1006983199]
+transform = Transform3D(1, 0, 0, 0, 0.9522833, -0.30519038, 0, 0.30519038, 0.9522833, -6.5842104, 1.8905878, 11.938391)
+shape = SubResource("ConcavePolygonShape3D_o8ouc")
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1376086823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5796244, 41.660038)
+light_energy = 3.216
+omni_range = 37.684
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="." unique_id=1284520327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22040033, 32.829685)
+light_energy = 3.216
+omni_range = 37.684
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1896210507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1701217, 20.88012)
+light_energy = 3.216
+omni_range = 37.684
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=1856468371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.1685553, 0.0301857)
+light_energy = 3.216
+omni_range = 37.684
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="." unique_id=110966842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.386377, -8.075426)
+light_energy = 3.216
+omni_range = 37.684
+
+[node name="Area3D2" type="Area3D" parent="." unique_id=1809795117 node_paths=PackedStringArray("teleport_targets")]
+collision_layer = 2
+collision_mask = 2
+script = SubResource("GDScript_73fjo")
+teleport_targets = [NodePath("Marker3D"), NodePath("Marker3D2"), NodePath("Marker3D3"), NodePath("Marker3D4"), NodePath("Marker3D5"), NodePath("Marker3D6")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=1963860032]
+transform = Transform3D(1, 0, 0, 0, 0.258819, 0.9659258, 0, -0.9659258, 0.258819, 0.3793335, 0.33333564, 45.76176)
+shape = SubResource("BoxShape3D_ucmml")
+
+[node name="Marker3D" type="Marker3D" parent="Area3D2" unique_id=1117200735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.81632, -11.060692)
+
+[node name="Marker3D2" type="Marker3D" parent="Area3D2" unique_id=104013461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1586616, 10.028205, -11.060692)
+
+[node name="Marker3D3" type="Marker3D" parent="Area3D2" unique_id=1088919476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5345491, 12.931071, -11.060692)
+
+[node name="Marker3D4" type="Marker3D" parent="Area3D2" unique_id=960945809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1577506, 12.931071, -9.774035)
+
+[node name="Marker3D5" type="Marker3D" parent="Area3D2" unique_id=335302606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5190928, 10.911905, -8.77655)
+
+[node name="Marker3D6" type="Marker3D" parent="Area3D2" unique_id=963199750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.236513, 14.298411, -11.060692)
+
+[node name="Ball" parent="." unique_id=481101062 instance=ExtResource("8_a5tty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7032585, -12.744849)
+gravity_scale = 4.335
+
+[node name="Ball2" parent="." unique_id=434005791 instance=ExtResource("8_a5tty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7032585, -12.744849)
+gravity_scale = 4.335
+
+[node name="Ball8" parent="." unique_id=1957315128 instance=ExtResource("8_a5tty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7032585, -12.744849)
+gravity_scale = 4.335
+
+[node name="Ball3" parent="." unique_id=1165131247 instance=ExtResource("8_a5tty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7032585, -12.744849)
+gravity_scale = 4.335
+
+[node name="Ball9" parent="." unique_id=792088733 instance=ExtResource("8_a5tty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7032585, -12.744849)
+gravity_scale = 4.335
+
+[node name="Ball10" parent="." unique_id=953351517 instance=ExtResource("8_a5tty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7032585, -12.744849)
+gravity_scale = 4.335
+
+[node name="Ball11" parent="." unique_id=255848202 instance=ExtResource("8_a5tty")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7032585, -12.744849)
+gravity_scale = 4.335
+
+[node name="Ball4" parent="." unique_id=403031684 instance=ExtResource("11_1bx1m")]
+transform = Transform3D(3.1, 0, 0, 0, 3.1, 0, 0, 0, 3.1, -2.6238716, 7.5434213, -14.796248)
+gravity_scale = 4.335
+
+[node name="Ball6" parent="." unique_id=1682109078 instance=ExtResource("11_1bx1m")]
+transform = Transform3D(3.1, 0, 0, 0, 3.1, 0, 0, 0, 3.1, -2.6238716, 7.5434213, -14.796248)
+gravity_scale = 4.335
+
+[node name="Ball7" parent="." unique_id=980708949 instance=ExtResource("11_1bx1m")]
+transform = Transform3D(3.1, 0, 0, 0, 3.1, 0, 0, 0, 3.1, -2.6238716, 7.5434213, -14.796248)
+gravity_scale = 4.335
+
+[node name="Ball5" parent="." unique_id=1345155575 instance=ExtResource("12_smwln")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5166159, 6.912367, -14.078783)
+gravity_scale = 4.335
+
+[node name="RigidBody3D" parent="." unique_id=1073046430 instance=ExtResource("9_v7fwp")]
+transform = Transform3D(1.815, 0, 0, 0, 1.815, 0, 0, 0, 1.815, 1.5424669, 6.5878015, -14.562788)
+gravity_scale = 4.335
+
+[node name="box" parent="." unique_id=354498799 instance=ExtResource("14_lok8p")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.75868344, 6.327172, -14.054909)
+gravity_scale = 4.335
+
+[node name="box2" parent="." unique_id=219727968 instance=ExtResource("15_vppmq")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 2.585091, 5.8819137, -7.672867)
+gravity_scale = 4.335
+
+[node name="box3" parent="." unique_id=794695563 instance=ExtResource("15_vppmq")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 2.585091, 5.8819137, -7.672867)
+gravity_scale = 4.335
+
+[node name="box4" parent="." unique_id=1261874304 instance=ExtResource("15_vppmq")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 2.585091, 5.8819137, -7.672867)
+physics_material_override = SubResource("PhysicsMaterial_htawi")
+gravity_scale = 4.335
+
+[node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=11467877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.68649, 0, 0)
+
+[connection signal="focus_entered" from="container/VBoxContainer/Play" to="." method="hover"]
+[connection signal="mouse_entered" from="container/VBoxContainer/Play" to="." method="hover"]
+[connection signal="pressed" from="container/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="focus_entered" from="container/VBoxContainer/settings" to="." method="hover"]
+[connection signal="mouse_entered" from="container/VBoxContainer/settings" to="." method="hover"]
+[connection signal="pressed" from="container/VBoxContainer/settings" to="." method="_on_settings_pressed"]
+[connection signal="focus_entered" from="container/VBoxContainer/credits" to="." method="hover"]
+[connection signal="mouse_entered" from="container/VBoxContainer/credits" to="." method="hover"]
+[connection signal="pressed" from="container/VBoxContainer/credits" to="." method="_on_credits_pressed"]
+[connection signal="mouse_entered" from="container/exit" to="." method="hover"]
+[connection signal="pressed" from="container/exit" to="." method="_on_exit_pressed"]
+[connection signal="focus_entered" from="container/itch io" to="." method="hover"]
+[connection signal="mouse_entered" from="container/itch io" to="." method="hover"]
+[connection signal="pressed" from="container/itch io" to="." method="_on_itch_io_pressed"]
+[connection signal="focus_entered" from="exit credits" to="." method="hover"]
+[connection signal="mouse_entered" from="exit credits" to="." method="hover"]
+[connection signal="pressed" from="exit credits" to="credits" method="_on_exit_credits_pressed"]

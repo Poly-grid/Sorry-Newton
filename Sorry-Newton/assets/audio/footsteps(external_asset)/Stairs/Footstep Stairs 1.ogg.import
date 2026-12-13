@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ca2evocs3a82k"
+path="res://.godot/imported/Footstep Stairs 1.ogg-c8e2426bc232d28279a580b2ce80db2a.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/footsteps(external_asset)/Stairs/Footstep Stairs 1.ogg"
+dest_files=["res://.godot/imported/Footstep Stairs 1.ogg-c8e2426bc232d28279a580b2ce80db2a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

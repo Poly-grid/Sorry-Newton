@@ -1,0 +1,285 @@
+[gd_scene format=3 uid="uid://cuxdeo3fbhym2"]
+
+[ext_resource type="Script" uid="uid://b07j146bdpawh" path="res://scennes/player/player.gd" id="1_2llyn"]
+[ext_resource type="AudioStream" uid="uid://b4d2pfborlp2f" path="res://assets/audio/footsteps(external_asset)/Concrete/Footstep Concrete 1.ogg" id="2_ge4j4"]
+[ext_resource type="AudioStream" uid="uid://bhe0dowp5cluc" path="res://assets/audio/footsteps(external_asset)/Concrete/Footstep Concrete 2.ogg" id="3_w5hme"]
+[ext_resource type="AudioStream" uid="uid://btnytaep3rfmb" path="res://assets/audio/footsteps(external_asset)/Concrete/Footstep Concrete 3.ogg" id="4_rksdb"]
+[ext_resource type="AudioStream" uid="uid://c713mph6pe2y5" path="res://assets/audio/footsteps(external_asset)/Concrete/Footstep Concrete 4.ogg" id="5_ritj2"]
+[ext_resource type="AudioStream" uid="uid://cfusgj3ythokl" path="res://assets/audio/footsteps(external_asset)/Concrete/Footstep Concrete 5.ogg" id="6_amrhl"]
+[ext_resource type="AudioStream" uid="uid://cwq013bmlasqr" path="res://assets/audio/footsteps(external_asset)/Stone/Footstep Stone 1.ogg" id="7_l5onm"]
+[ext_resource type="AudioStream" uid="uid://8uuyfher3ydt" path="res://assets/audio/footsteps(external_asset)/Grass/Footstep Grass 1.ogg" id="7_nybcg"]
+[ext_resource type="AudioStream" uid="uid://dfvhdawofkn2q" path="res://assets/audio/blips/text_blip.wav" id="7_ritj2"]
+[ext_resource type="AudioStream" uid="uid://ca2evocs3a82k" path="res://assets/audio/footsteps(external_asset)/Stairs/Footstep Stairs 1.ogg" id="7_sflas"]
+[ext_resource type="Shader" uid="uid://ibxcusccvrqc" path="res://resources/shaders/post-processing.gdshader" id="7_w5hme"]
+[ext_resource type="AudioStream" uid="uid://4sax36onct0o" path="res://assets/audio/footsteps(external_asset)/Metal/Foodstep Metal 1.ogg" id="7_ylsa1"]
+[ext_resource type="AudioStream" uid="uid://dktcd2o8ag6c" path="res://assets/audio/grab_and_throw/grab1.wav" id="8_4rd66"]
+[ext_resource type="AudioStream" uid="uid://dwvytnqwqkjjb" path="res://assets/audio/footsteps(external_asset)/Metal/Foodstep Metal 2.ogg" id="8_4u5s2"]
+[ext_resource type="AudioStream" uid="uid://dia1dqckdyxev" path="res://assets/audio/footsteps(external_asset)/Grass/Footstep Grass 2.ogg" id="8_che2t"]
+[ext_resource type="AudioStream" uid="uid://cav55s430jlyu" path="res://assets/audio/footsteps(external_asset)/Stone/Footstep Stone 2.ogg" id="8_e3tgb"]
+[ext_resource type="Script" uid="uid://bsbolyn7mt20j" path="res://scennes/player/dialogue_label.gd" id="8_rksdb"]
+[ext_resource type="AudioStream" uid="uid://5yhapx07l6ao" path="res://assets/audio/footsteps(external_asset)/Stairs/Footstep Stairs 2.ogg" id="8_x17xm"]
+[ext_resource type="AudioStream" uid="uid://cekbp3kd2anxd" path="res://assets/audio/footsteps(external_asset)/Grass/Footstep Grass 3.ogg" id="9_8usog"]
+[ext_resource type="FontVariation" uid="uid://bm6oh0w35itp3" path="res://resources/font_variations/rat_typpewriter_black.tres" id="9_amrhl"]
+[ext_resource type="AudioStream" uid="uid://do8rvt0a1peeh" path="res://assets/audio/footsteps(external_asset)/Stone/Footstep Stone 3.ogg" id="9_b7q0p"]
+[ext_resource type="AudioStream" uid="uid://d2o6kgde0u6vx" path="res://assets/audio/grab_and_throw/grab2.wav" id="9_cn5jx"]
+[ext_resource type="AudioStream" uid="uid://c6cfgeled121j" path="res://assets/audio/footsteps(external_asset)/Stairs/Footstep Stairs 3.ogg" id="9_ep1nn"]
+[ext_resource type="AudioStream" uid="uid://du6gx4av8gn2f" path="res://assets/audio/footsteps(external_asset)/Metal/Foodstep Metal 3.ogg" id="9_uid37"]
+[ext_resource type="AudioStream" uid="uid://dmlrbuk1wxjpw" path="res://assets/audio/footsteps(external_asset)/Metal/Foodstep Metal 4.ogg" id="10_0c2q4"]
+[ext_resource type="AudioStream" uid="uid://cmfj6p4ets7r5" path="res://assets/audio/footsteps(external_asset)/Grass/Footstep Grass 4.ogg" id="10_3dnsf"]
+[ext_resource type="AudioStream" uid="uid://c48xay33x3ll5" path="res://assets/audio/grab_and_throw/grab3.wav" id="10_omkoq"]
+[ext_resource type="AudioStream" uid="uid://dot3l34ycqkom" path="res://assets/audio/footsteps(external_asset)/Stairs/Footstep Stairs 4.ogg" id="10_q2o2l"]
+[ext_resource type="AudioStream" uid="uid://bdvw20ljwljr5" path="res://assets/audio/footsteps(external_asset)/Stone/Footstep Stone 4.ogg" id="10_tbn7w"]
+[ext_resource type="AudioStream" uid="uid://itoxrsg2kgy2" path="res://assets/audio/footsteps(external_asset)/Metal/Foodstep Metal 5.ogg" id="11_demr6"]
+[ext_resource type="AudioStream" uid="uid://sh17paixe3x0" path="res://assets/audio/footsteps(external_asset)/Stairs/Footstep Stairs 5.ogg" id="11_dgdyf"]
+[ext_resource type="AudioStream" uid="uid://cn6c6vqtcn6af" path="res://assets/audio/footsteps(external_asset)/Grass/Footstep Grass 5.ogg" id="11_l5onm"]
+[ext_resource type="AudioStream" uid="uid://b4t7u74j7qln0" path="res://assets/audio/footsteps(external_asset)/Grass/Footstep Grass 6.ogg" id="12_e3tgb"]
+[ext_resource type="AudioStream" uid="uid://1j70simyd2bw" path="res://assets/audio/footsteps(external_asset)/Dirt/Footstep Dirt 1.ogg" id="13_b7q0p"]
+[ext_resource type="AudioStream" uid="uid://dgqbjgd4iicfj" path="res://assets/audio/footsteps(external_asset)/Dirt/Footstep Dirt 2.ogg" id="14_tbn7w"]
+[ext_resource type="AudioStream" uid="uid://b1e8jfqdkwn3f" path="res://assets/audio/footsteps(external_asset)/Dirt/Footstep Dirt 3.ogg" id="15_wnvls"]
+[ext_resource type="AudioStream" uid="uid://dii4rh3jkiogl" path="res://assets/audio/footsteps(external_asset)/Dirt/Footstep Dirt 4.ogg" id="16_xs37y"]
+[ext_resource type="AudioStream" uid="uid://7dx1n1aar5of" path="res://assets/audio/footsteps(external_asset)/Dirt/Footstep Dirt 5.ogg" id="17_cmjqn"]
+[ext_resource type="AudioStream" uid="uid://c6ey7c1aqit0y" path="res://assets/audio/footsteps(external_asset)/Gravel/Footstep Gravel 1.ogg" id="28_3jht8"]
+[ext_resource type="AudioStream" uid="uid://bes6qcwr54sh4" path="res://assets/audio/footsteps(external_asset)/Gravel/Footstep Gravel 2.ogg" id="29_5kfgl"]
+[ext_resource type="AudioStream" uid="uid://7eghujqcktgw" path="res://assets/audio/footsteps(external_asset)/Gravel/Footstep Gravel 3.ogg" id="30_4nofb"]
+[ext_resource type="AudioStream" uid="uid://bgb2crwwyad8b" path="res://assets/audio/footsteps(external_asset)/Gravel/Footstep Gravel 4.ogg" id="31_tkn3q"]
+[ext_resource type="AudioStream" uid="uid://dteyvedw5nia4" path="res://assets/audio/footsteps(external_asset)/Gravel/Footstep Gravel 5.ogg" id="32_4jtij"]
+[ext_resource type="AudioStream" uid="uid://qutsy8cejun5" path="res://assets/audio/footsteps(external_asset)/Wood/Footstep Wood 1.ogg" id="33_0m57j"]
+[ext_resource type="AudioStream" uid="uid://dpmrmqt1gpbgo" path="res://assets/audio/footsteps(external_asset)/Wood/Footstep Wood 2.ogg" id="34_b8ly7"]
+[ext_resource type="AudioStream" uid="uid://ehiaauqcyixf" path="res://assets/audio/footsteps(external_asset)/Wood/Footstep Wood 3.ogg" id="35_njxfa"]
+[ext_resource type="AudioStream" uid="uid://ddm7ut3pn3v34" path="res://assets/audio/footsteps(external_asset)/Wood/Footstep Wood 4.ogg" id="36_ft7j6"]
+[ext_resource type="AudioStream" uid="uid://ce6othjtta7xi" path="res://assets/audio/footsteps(external_asset)/Wood/Footstep Wood 5.ogg" id="37_3vyd2"]
+[ext_resource type="AudioStream" uid="uid://b4bvt32fc7q0u" path="res://assets/audio/flashlight.mp3" id="46_tbn7w"]
+[ext_resource type="PackedScene" uid="uid://c4yybbr4dr1px" path="res://scennes/player/pause/pause_menu.tscn" id="49_b7q0p"]
+[ext_resource type="Script" uid="uid://jvpvysvgi6q8" path="res://scennes/player/interact.gd" id="50_e3tgb"]
+[ext_resource type="Script" uid="uid://d36oejlklobo0" path="res://scennes/player/inverted_controls.gd" id="52_tbn7w"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_44saq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b7q0p"]
+height = 1.1396484
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rksdb"]
+shader = ExtResource("7_w5hme")
+shader_parameter/retro_resolution = Vector2(426, 240)
+shader_parameter/pixelation = 1.0
+shader_parameter/color_steps = 16.0
+shader_parameter/quantization_strength = 0.25
+shader_parameter/dithering = 0.16
+shader_parameter/grain = 0.018
+shader_parameter/brown_tint = 0.32
+shader_parameter/contrast = 1.12
+shader_parameter/saturation = 0.92
+shader_parameter/brightness = 1.0
+shader_parameter/blood_red_boost = 0.65
+shader_parameter/vignette_strength = 0.28
+shader_parameter/chromatic_aberration = 0.0030000001425
+
+[sub_resource type="LabelSettings" id="LabelSettings_krw2q"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_tbn7w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ui/dialogue:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ui/stats:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_wnvls"]
+resource_name = "starting"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ui/dialogue:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ui/stats:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 0.9659363),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xs37y"]
+_data = {
+&"RESET": SubResource("Animation_tbn7w"),
+&"starting": SubResource("Animation_wnvls")
+}
+
+[node name="Player" type="CharacterBody3D" unique_id=1267646656]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_2llyn")
+concrete_sounds = Array[AudioStream]([ExtResource("2_ge4j4"), ExtResource("3_w5hme"), ExtResource("4_rksdb"), ExtResource("5_ritj2"), ExtResource("6_amrhl")])
+stone_sounds = Array[AudioStream]([ExtResource("7_l5onm"), ExtResource("8_e3tgb"), ExtResource("9_b7q0p"), ExtResource("10_tbn7w")])
+grass_sounds = Array[AudioStream]([ExtResource("7_nybcg"), ExtResource("8_che2t"), ExtResource("9_8usog"), ExtResource("10_3dnsf"), ExtResource("11_l5onm"), ExtResource("12_e3tgb")])
+dirt_sounds = Array[AudioStream]([ExtResource("13_b7q0p"), ExtResource("14_tbn7w"), ExtResource("15_wnvls"), ExtResource("16_xs37y"), ExtResource("17_cmjqn")])
+stairs_sounds = Array[AudioStream]([ExtResource("7_sflas"), ExtResource("8_x17xm"), ExtResource("9_ep1nn"), ExtResource("10_q2o2l"), ExtResource("11_dgdyf")])
+metal_sounds = Array[AudioStream]([ExtResource("7_ylsa1"), ExtResource("8_4u5s2"), ExtResource("9_uid37"), ExtResource("10_0c2q4"), ExtResource("11_demr6")])
+gravel_sounds = Array[AudioStream]([ExtResource("28_3jht8"), ExtResource("29_5kfgl"), ExtResource("30_4nofb"), ExtResource("31_tkn3q"), ExtResource("32_4jtij")])
+wood_sounds = Array[AudioStream]([ExtResource("33_0m57j"), ExtResource("34_b8ly7"), ExtResource("35_njxfa"), ExtResource("36_ft7j6"), ExtResource("37_3vyd2")])
+crouch_camera_height = -0.8
+
+[node name="StandingCollision" type="CollisionShape3D" parent="." unique_id=2141715261]
+shape = SubResource("CapsuleShape3D_44saq")
+
+[node name="CrouchingCollision" type="CollisionShape3D" parent="." unique_id=645727909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.43017578, 0)
+shape = SubResource("CapsuleShape3D_b7q0p")
+
+[node name="camera_pivot" type="Node3D" parent="." unique_id=461517849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70993173, 0)
+
+[node name="Camera3D" type="Camera3D" parent="camera_pivot" unique_id=248544513]
+
+[node name="interact_ray" type="RayCast3D" parent="camera_pivot" unique_id=1815419311]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.06757969, -0.06901145)
+target_position = Vector3(0, -2.275, 0)
+collision_mask = 8
+collide_with_areas = true
+collide_with_bodies = false
+debug_shape_custom_color = Color(0.6476899, 0.13867378, 0.10519589, 1)
+debug_shape_thickness = 1
+
+[node name="hold_point" type="Marker3D" parent="camera_pivot" unique_id=140530922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06270659, -1.6016932)
+
+[node name="Flashligt" type="SpotLight3D" parent="camera_pivot" unique_id=879811868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.089591146, 0)
+light_energy = 36.74
+spot_range = 21.623737
+spot_angle = 63.568142
+spot_angle_attenuation = 14.928536
+
+[node name="floor_ray" type="RayCast3D" parent="." unique_id=1297485094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8560177, 0)
+
+[node name="footstep_audio" type="AudioStreamPlayer3D" parent="." unique_id=1199619663]
+bus = &"SFX"
+
+[node name="landing_audio" type="AudioStreamPlayer3D" parent="." unique_id=273902760]
+stream = ExtResource("7_ritj2")
+bus = &"SFX"
+
+[node name="jump_audio" type="AudioStreamPlayer3D" parent="." unique_id=1243227607]
+bus = &"SFX"
+
+[node name="Grab1" type="AudioStreamPlayer3D" parent="." unique_id=334103036]
+stream = ExtResource("8_4rd66")
+bus = &"SFX"
+
+[node name="Grab2" type="AudioStreamPlayer3D" parent="." unique_id=1053033385]
+stream = ExtResource("9_cn5jx")
+bus = &"SFX"
+
+[node name="Grab3" type="AudioStreamPlayer3D" parent="." unique_id=167642365]
+stream = ExtResource("10_omkoq")
+bus = &"SFX"
+
+[node name="TextBlip" type="AudioStreamPlayer" parent="." unique_id=56987123]
+stream = ExtResource("7_ritj2")
+bus = &"SFX"
+
+[node name="Flashlight_sound" type="AudioStreamPlayer" parent="." unique_id=2049721425]
+stream = ExtResource("46_tbn7w")
+
+[node name="interact" type="Node" parent="." unique_id=1607999376]
+script = ExtResource("50_e3tgb")
+
+[node name="pause_menu" type="Node" parent="." unique_id=966244708]
+
+[node name="ui" type="CanvasLayer" parent="." unique_id=1065113496]
+
+[node name="PauseMenu" parent="ui" unique_id=672867396 instance=ExtResource("49_b7q0p")]
+
+[node name="postprocessing" type="ColorRect" parent="ui" unique_id=1484343923]
+material = SubResource("ShaderMaterial_rksdb")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="interact_label" type="Label" parent="ui" unique_id=1370979346]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.5
+offset_right = 20.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "[e]"
+label_settings = SubResource("LabelSettings_krw2q")
+
+[node name="dialogue" type="RichTextLabel" parent="ui" unique_id=1025110304]
+visible = false
+offset_left = 216.0
+offset_top = 581.0
+offset_right = 987.0
+offset_bottom = 651.0
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("9_amrhl")
+text = "hellow world"
+script = ExtResource("8_rksdb")
+
+[node name="stats" type="RichTextLabel" parent="ui" unique_id=1417844520]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -254.0
+offset_top = -63.0
+offset_right = 254.25
+offset_bottom = 251.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("9_amrhl")
+text = "hellow world"
+script = ExtResource("8_rksdb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=765803196]
+libraries/ = SubResource("AnimationLibrary_xs37y")
+
+[node name="InvertedControls" type="Node" parent="." unique_id=1285458667]
+script = ExtResource("52_tbn7w")

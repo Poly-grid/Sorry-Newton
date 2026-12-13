@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://wn1a7m5j70st"]
+
+[ext_resource type="Script" uid="uid://bfiv6cxl8flne" path="res://scennes/debug/debug_box.gd" id="1_v8g0v"]
+[ext_resource type="Texture2D" uid="uid://c4pnl0j0seoa5" path="res://assets/3d/textures/prototype_texture2.png" id="2_mes15"]
+[ext_resource type="AudioStream" uid="uid://mqjpnybr1qhm" path="res://assets/audio/physics/box1.mp3" id="3_labw4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hd73y"]
+shading_mode = 0
+albedo_texture = ExtResource("2_mes15")
+uv1_offset = Vector3(-0.505, 0.494, -0.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_44saq"]
+material = SubResource("StandardMaterial3D_hd73y")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_44saq"]
+
+[node name="box" type="RigidBody3D" unique_id=354498799 groups=["metal"]]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+collision_layer = 2
+collision_mask = 3
+contact_monitor = true
+script = ExtResource("1_v8g0v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=871916552]
+transform = Transform3D(2.415, 0, 0, 0, 2.415, 0, 0, 0, 2.415, 0, 0, 0)
+mesh = SubResource("BoxMesh_44saq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=695828548]
+transform = Transform3D(2.415, 0, 0, 0, 2.415, 0, 0, 0, 2.415, 0, 0, 0)
+shape = SubResource("BoxShape3D_44saq")
+debug_color = Color(0.83137256, 0, 0.9607843, 1)
+
+[node name="BoxSound" type="AudioStreamPlayer3D" parent="." unique_id=2042071446]
+stream = ExtResource("3_labw4")
+volume_db = -12.56
+pitch_scale = 6.65
+bus = &"SFX"

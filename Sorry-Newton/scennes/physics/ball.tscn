@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dny88r1msh8h1"]
+
+[ext_resource type="Script" uid="uid://dwaky7s2rnkyr" path="res://scennes/physics/ball.gd" id="1_tql4r"]
+[ext_resource type="Texture2D" uid="uid://cmhljvmrlijc8" path="res://assets/3d/textures/prototype_texture3.png" id="2_8yd0f"]
+[ext_resource type="AudioStream" uid="uid://bjktk2o6uqq1m" path="res://assets/audio/physics/basket.mp3" id="3_80xh1"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i1c1i"]
+friction = 0.1
+bounce = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sujqq"]
+shading_mode = 0
+albedo_texture = ExtResource("2_8yd0f")
+uv1_offset = Vector3(-0.505, 0.494, -0.5)
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_44saq"]
+material = SubResource("StandardMaterial3D_sujqq")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bghhj"]
+radius = 0.26583192
+
+[node name="Ball" type="RigidBody3D" unique_id=481101062]
+collision_layer = 2
+collision_mask = 3
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_i1c1i")
+script = ExtResource("1_tql4r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=370594923]
+transform = Transform3D(3.325, 0, 0, 0, 3.325, 0, 0, 0, 3.325, 0, 0, 0)
+mesh = SubResource("SphereMesh_44saq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=749674598]
+transform = Transform3D(3.325, 0, 0, 0, 3.325, 0, 0, 0, 3.325, 0, 0, 0)
+shape = SubResource("SphereShape3D_bghhj")
+debug_color = Color(0.83137256, 0, 0.9607843, 1)
+
+[node name="BoxSound" type="AudioStreamPlayer3D" parent="." unique_id=342607674]
+stream = ExtResource("3_80xh1")
+volume_db = -29.72
+bus = &"SFX"

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://1j70simyd2bw"
+path="res://.godot/imported/Footstep Dirt 1.ogg-45d181f402d1e7ab33b3c2f87061f496.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/footsteps(external_asset)/Dirt/Footstep Dirt 1.ogg"
+dest_files=["res://.godot/imported/Footstep Dirt 1.ogg-45d181f402d1e7ab33b3c2f87061f496.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

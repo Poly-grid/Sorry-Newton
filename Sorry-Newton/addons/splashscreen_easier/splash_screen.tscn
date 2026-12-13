@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://cw6jhrxiieimb"]
+
+[ext_resource type="Script" uid="uid://q4rpf4ndcelx" path="res://addons/splashscreen_easier/splashscreen.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://qq2n573t0r3s" path="res://resources/shaders/Label_shader.gdshader" id="2_44u5p"]
+[ext_resource type="AudioStream" uid="uid://oklh3s10dm3a" path="res://assets/audio/charging sound.wav" id="2_b80k8"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jv87m"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_531ae"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_44saq"]
+shader = ExtResource("2_44u5p")
+shader_parameter/pixel_size = 2.0
+shader_parameter/jitter_amount = 1.2
+shader_parameter/jitter_speed = 12.0
+shader_parameter/color_depth = 16.0
+shader_parameter/dither_intensity = 0.25
+shader_parameter/pulse_speed = 3.0
+
+[node name="SplashScreen" type="Control" unique_id=713754419]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=1821022951]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SplashScreenAudio" type="AudioStreamPlayer" parent="." unique_id=593852907]
+stream = ExtResource("2_b80k8")
+
+[node name="content" type="Control" parent="." unique_id=1424958103]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 28.0
+offset_right = 20.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CumuletText" type="TextureRect" parent="content" unique_id=1804715398]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -42.0
+offset_right = 147.74414
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("CompressedTexture2D_jv87m")
+expand_mode = 1
+
+[node name="CumuletLogo" type="TextureRect" parent="content" unique_id=1593669967]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = -165.0
+offset_right = 78.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(77, 77)
+mouse_filter = 2
+texture = SubResource("CompressedTexture2D_531ae")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=738382405]
+material = SubResource("ShaderMaterial_44saq")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -288.0
+offset_top = -36.5
+offset_right = 288.0
+offset_bottom = 36.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 72
+text = "Charging..."

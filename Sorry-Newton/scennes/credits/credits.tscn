@@ -1,0 +1,257 @@
+[gd_scene format=3 uid="uid://cui10436iff0c"]
+
+[ext_resource type="Script" uid="uid://cun7mosiywdad" path="res://scennes/credits/credits.gd" id="1_vkva0"]
+[ext_resource type="AudioStream" uid="uid://b6jslwi5emexx" path="res://assets/audio/UI-SFX-Vol1-Lite/02_Retro/01_Core_Interaction/cancel.wav" id="2_5ryqc"]
+[ext_resource type="AudioStream" uid="uid://drp2ojcuvtwk7" path="res://assets/audio/UI-SFX-Vol1-Lite/02_Retro/01_Core_Interaction/hover.wav" id="3_568pu"]
+[ext_resource type="Shader" uid="uid://cxmxo21yc8joo" path="res://resources/shaders/menu.gdshader" id="4_568pu"]
+[ext_resource type="Texture2D" uid="uid://3hgwjb0jk4e4" path="res://assets/3d/textures/prototype_texture5.png" id="4_n0n3u"]
+[ext_resource type="PackedScene" uid="uid://cpcc35816hdqh" path="res://scennes/physics/box.tscn" id="5_n2jh7"]
+[ext_resource type="PackedScene" uid="uid://dny88r1msh8h1" path="res://scennes/physics/ball.tscn" id="6_obwyg"]
+[ext_resource type="PackedScene" uid="uid://cxjf17swimaah" path="res://scennes/physics/pin.tscn" id="7_ln8dt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50ij3"]
+bg_color = Color(0.003921569, 0.003921569, 0.003921569, 0.42745098)
+
+[sub_resource type="Animation" id="Animation_30488"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(7, 661)]
+}
+
+[sub_resource type="Animation" id="Animation_vkva0"]
+resource_name = "starting"
+length = 60.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 59.733334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(7, 661), Vector2(7, -1153.225)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1rq2n"]
+_data = {
+&"RESET": SubResource("Animation_30488"),
+&"starting": SubResource("Animation_vkva0")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jqwkl"]
+albedo_texture = ExtResource("4_n0n3u")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6ohdd"]
+material = SubResource("StandardMaterial3D_jqwkl")
+size = Vector2(10, 13.45)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v4ik2"]
+load_path = "res://.godot/imported/prototype_texture.png-5b65e5beff171fb5dab60d1c3cda16ad.bptc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lc631"]
+albedo_texture = SubResource("CompressedTexture2D_v4ik2")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cnbou"]
+material = SubResource("StandardMaterial3D_lc631")
+size = Vector2(10, 10)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_e4rjl"]
+data = PackedVector3Array(5, 0, 5, -5, 0, 5, 5, 0, -5, -5, 0, 5, -5, 0, -5, 5, 0, -5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s4de4"]
+shader = ExtResource("4_568pu")
+shader_parameter/retro_resolution = Vector2(426, 240)
+shader_parameter/pixelation = 0.590000028025
+shader_parameter/color_steps = 16.0
+shader_parameter/quantization_strength = 0.25
+shader_parameter/dithering = 0.16
+shader_parameter/grain = 0.018
+shader_parameter/brown_tint = 0.32
+shader_parameter/contrast = 1.12
+shader_parameter/saturation = 0.92
+shader_parameter/brightness = 1.0
+shader_parameter/blood_red_boost = 1.5
+shader_parameter/vignette_strength = 0.28
+shader_parameter/chromatic_aberration = 0.0012
+shader_parameter/crt_curvature = 0.035
+shader_parameter/scanline_strength = 0.16
+shader_parameter/grille_strength = 0.08
+
+[node name="Credits" type="Control" unique_id=1378498852]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vkva0")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=413658042]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 661.0
+offset_right = 1266.0
+offset_bottom = 2032.0
+theme_override_constants/line_separation = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_50ij3")
+bbcode_enabled = true
+text = "Sorry, Newton	
+A game created by PolyGrid interactive
+
+DEVELOPMENT & DESIGN
+
+Game Design, Programming & Direction: Lucas fernández
+Writing & Narrative: [Your Name / Alias] (Delete if not applicable)
+
+ART & 3D MODELING
+
+Key Art / User Interface (UI): [Your Name]
+2D Sprites & Environments: [Creator Name] (e.g., Kenney, Ansimuz)
+3D Models & Textures: [Creator Name] (e.g., KayKit, Quaternius)
+Visual Effects (VFX): [Creator Name]
+Fonts / Typography: \" Rat Typewriter\" by DeerEyes
+
+AUDIO & MUSIC
+
+Original Soundtrack (OST): [Composer Name / Asset Pack Name]
+Sound Effects (SFX): \"UI SFX Vol.1\" by inaruna3565
+
+TOOLS & ENGINE
+
+Game Engine: Godot 
+Additional Software: Aseprite, Blender 
+
+TESTING & SUPPORT (Optional, highly recommended)
+
+Playtesters: [Names of friends or community members who tested the game]
+Special Thanks: [Family, pets, dev communities]
+"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=894290189]
+libraries/ = SubResource("AnimationLibrary_1rq2n")
+autoplay = &"starting"
+
+[node name="Button" type="Button" parent="." unique_id=994477353]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -55.0
+offset_top = -25.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Exit"
+
+[node name="Cancel" type="AudioStreamPlayer" parent="." unique_id=239078659]
+stream = ExtResource("2_5ryqc")
+volume_db = -18.42
+
+[node name="Hover" type="AudioStreamPlayer" parent="." unique_id=816024852]
+stream = ExtResource("3_568pu")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=361145759]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -4.8859606)
+mesh = SubResource("PlaneMesh_6ohdd")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1394080114]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, 0, 4.890292)
+mesh = SubResource("PlaneMesh_6ohdd")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=909406664]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -4.789054, 0, -0.084105015)
+mesh = SubResource("PlaneMesh_6ohdd")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=796596265]
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 4.5992002, 0, -0.084105015)
+mesh = SubResource("PlaneMesh_6ohdd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=888345776]
+mesh = SubResource("PlaneMesh_cnbou")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=471278815]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 6.4849305, 0)
+mesh = SubResource("PlaneMesh_cnbou")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=122422430]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1578632783]
+shape = SubResource("ConcavePolygonShape3D_e4rjl")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2138358938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3277192, 0)
+light_energy = 5.606
+omni_range = 13.459363
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1499436894]
+transform = Transform3D(-0.89674807, 0, -0.44254157, 0, 1, 0, 0.44254157, 0, -0.89674807, -2.276567, 2.6645355, -0.9726391)
+
+[node name="box" parent="." unique_id=354498799 instance=ExtResource("5_n2jh7")]
+transform = Transform3D(0.87056106, 0, 0.22830552, 0, 0.9, 0, -0.22830552, 0, 0.87056106, 3.8943787, 0.43927073, 3.081922)
+freeze = true
+
+[node name="box2" parent="." unique_id=785345993 instance=ExtResource("5_n2jh7")]
+transform = Transform3D(0.87056106, 0, 0.22830552, 0, 0.9, 0, -0.22830552, 0, 0.87056106, 3.093487, 0.43927062, 3.9084892)
+freeze = true
+
+[node name="box3" parent="." unique_id=284308089 instance=ExtResource("5_n2jh7")]
+transform = Transform3D(0.87056106, 0, 0.22830552, 0, 0.9, 0, -0.22830552, 0, 0.87056106, 3.7018206, 1.3805854, 3.6834624)
+freeze = true
+
+[node name="Ball" parent="." unique_id=481101062 instance=ExtResource("6_obwyg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4033637, 2.5900202)
+gravity_scale = 1.0
+freeze = true
+
+[node name="Ball2" parent="." unique_id=994552252 instance=ExtResource("6_obwyg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4033637, 3.0996566)
+gravity_scale = 1.0
+freeze = true
+
+[node name="Ball3" parent="." unique_id=1837421797 instance=ExtResource("6_obwyg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3844478, 0.4033637, 2.8562775)
+gravity_scale = 1.0
+freeze = true
+
+[node name="Ball4" parent="." unique_id=876963750 instance=ExtResource("6_obwyg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12276447, 0.7002367, 2.8562775)
+gravity_scale = 1.0
+freeze = true
+
+[node name="RigidBody3D" parent="." unique_id=1073046430 instance=ExtResource("7_ln8dt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4933128, 0.33675313, 4.101115)
+
+[node name="background" type="ColorRect" parent="." unique_id=578793743]
+material = SubResource("ShaderMaterial_s4de4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

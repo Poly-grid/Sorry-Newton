@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://b4m7dnoogr7ex"]
+
+[ext_resource type="Script" uid="uid://bt66ar7mba61" path="res://scennes/settings/settings_menu.gd" id="1_eb66q"]
+[ext_resource type="AudioStream" uid="uid://drp2ojcuvtwk7" path="res://assets/audio/UI-SFX-Vol1-Lite/02_Retro/01_Core_Interaction/hover.wav" id="2_4aqph"]
+[ext_resource type="AudioStream" uid="uid://b6jslwi5emexx" path="res://assets/audio/UI-SFX-Vol1-Lite/02_Retro/01_Core_Interaction/cancel.wav" id="3_0wpv3"]
+[ext_resource type="AudioStream" uid="uid://bj32lkowdctyx" path="res://assets/audio/UI-SFX-Vol1-Lite/02_Retro/01_Core_Interaction/click.wav" id="4_3occ1"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_eb66q"]
+font_size = 97
+
+[node name="settings" type="Control" unique_id=613110438]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eb66q")
+
+[node name="background" type="ColorRect" parent="." unique_id=213590055]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.40784314)
+
+[node name="background2" type="ColorRect" parent="." unique_id=1410431805]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 435.0
+offset_top = 207.0
+offset_right = -449.0
+offset_bottom = -126.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.40784314)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1750501753]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.0
+offset_top = -105.0
+offset_right = 41.0
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.395, 1.395)
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=558627982]
+layout_mode = 2
+text = "General:"
+
+[node name="MasterSlider" type="HSlider" parent="VBoxContainer" unique_id=1862131588]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1304233237]
+layout_mode = 2
+text = "SFX:"
+
+[node name="SFXSlider" type="HSlider" parent="VBoxContainer" unique_id=41875885]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="Label3" type="Label" parent="VBoxContainer" unique_id=608564311]
+layout_mode = 2
+text = "Music:"
+
+[node name="MusicSlider" type="HSlider" parent="VBoxContainer" unique_id=192014147]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="FullscreenCheck" type="CheckBox" parent="VBoxContainer" unique_id=1935258604]
+layout_mode = 2
+text = "Full screen"
+
+[node name="VsyncCheck" type="CheckBox" parent="VBoxContainer" unique_id=1119614087]
+layout_mode = 2
+text = "Vsync"
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=82411472]
+layout_mode = 2
+text = "back"
+
+[node name="Label" type="Label" parent="." unique_id=2002269398]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -282.0
+offset_top = -273.0
+offset_right = 282.0
+offset_bottom = -175.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_eb66q")
+
+[node name="hover" type="AudioStreamPlayer" parent="." unique_id=1096000039]
+stream = ExtResource("2_4aqph")
+bus = &"SFX"
+
+[node name="ToggleOn" type="AudioStreamPlayer" parent="." unique_id=1255444542]
+stream = ExtResource("3_0wpv3")
+volume_db = -9.69
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=327531475]
+stream = ExtResource("4_3occ1")
+
+[node name="Cancel" type="AudioStreamPlayer" parent="." unique_id=987464034]
+stream = ExtResource("3_0wpv3")
+volume_db = -18.42
+
+[connection signal="drag_started" from="VBoxContainer/MasterSlider" to="." method="_on_drag_started"]
+[connection signal="mouse_entered" from="VBoxContainer/MasterSlider" to="." method="_on_mouse_entered"]
+[connection signal="drag_started" from="VBoxContainer/SFXSlider" to="." method="_on_drag_started"]
+[connection signal="mouse_entered" from="VBoxContainer/SFXSlider" to="." method="_on_mouse_entered"]
+[connection signal="drag_started" from="VBoxContainer/MusicSlider" to="." method="_on_drag_started"]
+[connection signal="mouse_entered" from="VBoxContainer/MusicSlider" to="." method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="VBoxContainer/FullscreenCheck" to="." method="_on_mouse_entered"]
+[connection signal="toggled" from="VBoxContainer/FullscreenCheck" to="." method="_on_toggled"]
+[connection signal="mouse_entered" from="VBoxContainer/VsyncCheck" to="." method="_on_mouse_entered"]
+[connection signal="toggled" from="VBoxContainer/VsyncCheck" to="." method="_on_toggled"]
+[connection signal="mouse_entered" from="VBoxContainer/Button" to="." method="_on_mouse_entered"]
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
